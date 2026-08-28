@@ -1,6 +1,6 @@
 {
   "name": "iobroker.unifi-access-events",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Receive verified UniFi Access door unlock events in ioBroker",
   "main": "main.js",
   "license": "MIT",

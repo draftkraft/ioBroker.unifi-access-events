@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "unifi-access-events",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "title": "UniFi Access Events",
     "titleLang": { "en": "UniFi Access Events", "de": "UniFi Access Ereignisse" },
     "desc": {
@@ -15,7 +15,8 @@
     "mode": "daemon",
     "type": "general",
     "enabled": true,
-    "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.js-controller/master/admin/img/no-image.png",
+    "icon": "unifi-access-events.png",
+    "extIcon": "https://raw.githubusercontent.com/draftkraft/ioBroker.unifi-access-events/main/admin/unifi-access-events.png",
     "readme": "https://github.com/draftkraft/ioBroker.unifi-access-events/blob/main/README.md",
     "loglevel": "info",
     "tier": 2,
