@@ -79,3 +79,7 @@ The adapter retries a failed registration with backoff. Correct the configuratio
 - `info.*`: connection, registration, endpoint, last event, and errors
 
 Only successful unlocks trigger states. Duplicate webhook deliveries are ignored. API tokens, signing secrets, credential values, and raw payloads are never written to ioBroker states.
+
+## Example automations
+
+Ready-to-copy scripts for the ioBroker JavaScript adapter are available in the [`examples`](examples) directory. The [openKNX disarm example](examples/disarm-openknx-on-unlock.js) shows how to set an alarm-disarm command state after a successful door unlock.
