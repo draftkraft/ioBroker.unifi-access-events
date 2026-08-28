@@ -7,9 +7,18 @@ Receives signed `access.door.unlock` webhooks from the official local UniFi Acce
 - Node.js 18 or newer
 - UniFi Access 2.2.10 or newer
 - Network reachability from the UniFi console to the ioBroker host
-- An Access API token with `view:webhook` and `edit:webhook`
+- A dedicated UniFi Access API token with the permissions listed below
 
-Create the token in **UniFi Access → Settings → General → Advanced → API Token**. Do not reuse a UniFi Network API key.
+## UniFi Access API token permissions
+
+Create the token in **UniFi Access → Settings → General → Advanced → API Token → Create New** and enable these permission scopes:
+
+- `view:webhook` — lets the adapter find and reuse its existing webhook registration
+- `edit:webhook` — lets the adapter create or update the `access.door.unlock` webhook registration
+
+No user, credential, door-control, or remote-unlock permissions are required. Give the token a validity period that covers the intended adapter operation; an expired or deleted token prevents webhook registration and reconnection.
+
+This must be a **UniFi Access API token**. A UniFi Network API key, Site Manager API key, username/password, or cookie cannot be used in its place. Store the token only in the adapter's protected **Access API token** configuration field.
 
 ## Installation and configuration
 
