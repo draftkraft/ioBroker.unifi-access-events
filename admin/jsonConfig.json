@@ -9,6 +9,7 @@
     "listenAddress": { "type": "text", "label": "Webhook listen address", "newLine": true },
     "listenPort": { "type": "number", "label": "Webhook listen port", "min": 1, "max": 65535, "newLine": true },
     "advertisedHost": { "type": "text", "label": "ioBroker LAN hostname or IP advertised to UniFi (optional)", "help": "Leave empty to detect the interface used to reach the UniFi console. Set this only to override automatic detection.", "newLine": true },
+    "resolvedWebhookEndpoint": { "type": "state", "label": "Resolved webhook callback URL", "oid": "info.webhookEndpoint", "help": "This is the address sent to UniFi. Verify that the UniFi console can reach it. It updates after the adapter starts.", "newLine": true },
     "pulseDurationMs": { "type": "number", "label": "Trigger pulse duration (ms)", "min": 100, "max": 60000, "newLine": true }
   }
 }

@@ -24,6 +24,7 @@ class UnifiAccessEvents extends utils.Adapter {
     }
     try {
       this.advertisedHost = await this.resolveAdvertisedHost();
+      await this.setStateAsync('info.webhookEndpoint', this.endpointUrl(), true);
       await this.startServer();
       await this.registerWithRetry();
     } catch (error) { await this.fail(error.message); }
