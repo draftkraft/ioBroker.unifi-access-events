@@ -1,8 +1,11 @@
 'use strict';
 
 const http = require('http');
+const dgram = require('dgram');
+const dns = require('dns').promises;
+const os = require('os');
 const utils = require('@iobroker/adapter-core');
-const { AccessApi, EVENT_NAME, EventDeduplicator, isGrantedUnlock, normalizeEvent, sanitizeId, verifySignature } = require('./lib/core');
+const { AccessApi, EVENT_NAME, EventDeduplicator, isGrantedUnlock, normalizeEvent, sanitizeId, selectLanAddress, verifySignature } = require('./lib/core');
 
 class UnifiAccessEvents extends utils.Adapter {
   constructor(options = {}) {
@@ -16,10 +19,11 @@ class UnifiAccessEvents extends utils.Adapter {
 
   async onReady() {
     await this.ensureBaseStates();
-    if (!this.config.consoleHost || !this.config.apiToken || !this.config.advertisedHost) {
-      await this.fail('Configure consoleHost, apiToken, and advertisedHost'); return;
+    if (!this.config.consoleHost || !this.config.apiToken) {
+      await this.fail('Configure consoleHost and apiToken'); return;
     }
     try {
+      this.advertisedHost = await this.resolveAdvertisedHost();
       await this.startServer();
       await this.registerWithRetry();
     } catch (error) { await this.fail(error.message); }
@@ -49,8 +53,31 @@ class UnifiAccessEvents extends utils.Adapter {
   }
 
   endpointUrl() {
-    const host = String(this.config.advertisedHost).replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const host = String(this.advertisedHost).replace(/^https?:\/\//, '').replace(/\/$/, '');
     return `http://${host}:${Number(this.config.listenPort || 8787)}/unifi-access/${this.instance}`;
+  }
+
+  async resolveAdvertisedHost() {
+    const configured = String(this.config.advertisedHost || '').trim();
+    if (configured) return configured;
+    try {
+      const target = await dns.lookup(String(this.config.consoleHost), { family: 4 });
+      const address = await new Promise((resolve, reject) => {
+        const socket = dgram.createSocket('udp4');
+        socket.once('error', (error) => { socket.close(); reject(error); });
+        socket.connect(Number(this.config.apiPort || 12445), target.address, () => {
+          const local = socket.address().address; socket.close(); resolve(local);
+        });
+      });
+      if (address && address !== '0.0.0.0' && address !== '127.0.0.1') {
+        this.log.info(`Automatically detected ioBroker LAN address ${address}`); return address;
+      }
+    } catch (error) {
+      this.log.warn(`Route-based LAN address detection failed: ${error.message}`);
+    }
+    const fallback = selectLanAddress(os.networkInterfaces());
+    if (!fallback) throw new Error('Could not detect an ioBroker LAN address; configure advertisedHost manually');
+    this.log.info(`Using detected ioBroker LAN address ${fallback}`); return fallback;
   }
 
   startServer() {

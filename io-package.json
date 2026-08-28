@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "unifi-access-events",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "title": "UniFi Access Events",
     "titleLang": { "en": "UniFi Access Events", "de": "UniFi Access Ereignisse" },
     "desc": {
