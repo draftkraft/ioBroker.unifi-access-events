@@ -1,0 +1,21 @@
+{
+  "name": "iobroker.unifi-access-events",
+  "version": "0.1.0",
+  "description": "Receive verified UniFi Access door unlock events in ioBroker",
+  "main": "main.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/draftkraft/ioBroker.unifi-access-events.git"
+  },
+  "homepage": "https://github.com/draftkraft/ioBroker.unifi-access-events#readme",
+  "bugs": {
+    "url": "https://github.com/draftkraft/ioBroker.unifi-access-events/issues"
+  },
+  "engines": { "node": ">=18" },
+  "files": ["admin", "lib", "main.js", "io-package.json", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.js && node --check main.js && node --check lib/core.js"
+  },
+  "dependencies": { "@iobroker/adapter-core": "^3.3.2" }
+}

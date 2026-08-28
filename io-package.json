@@ -1,0 +1,40 @@
+{
+  "common": {
+    "name": "unifi-access-events",
+    "version": "0.1.0",
+    "title": "UniFi Access Events",
+    "titleLang": { "en": "UniFi Access Events", "de": "UniFi Access Ereignisse" },
+    "desc": {
+      "en": "Receives authenticated UniFi Access door unlock webhooks.",
+      "de": "Empfängt authentifizierte Türöffnungs-Webhooks von UniFi Access."
+    },
+    "authors": [],
+    "keywords": ["unifi", "access", "door", "webhook"],
+    "license": "MIT",
+    "platform": "Javascript/Node.js",
+    "mode": "daemon",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.js-controller/master/admin/img/no-image.png",
+    "readme": "https://github.com/draftkraft/ioBroker.unifi-access-events/blob/main/README.md",
+    "loglevel": "info",
+    "tier": 2,
+    "compact": true,
+    "connectionType": "local",
+    "dataSource": "push",
+    "adminUI": { "config": "json" }
+  },
+  "native": {
+    "consoleHost": "192.168.0.1",
+    "apiPort": 12445,
+    "apiToken": "",
+    "verifyTlsCertificate": false,
+    "listenAddress": "0.0.0.0",
+    "listenPort": 8787,
+    "advertisedHost": "",
+    "pulseDurationMs": 1000
+  },
+  "protectedNative": ["apiToken"],
+  "encryptedNative": ["apiToken"],
+  "objects": [],
+  "instanceObjects": []
+}
