@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('crypto');
-const { EventDeduplicator, isGrantedUnlock, normalizeEvent, parseSignature, sanitizeId, selectLanAddress, verifySignature } = require('../lib/core');
+const { EventDeduplicator, formatAuthenticationType, isGrantedUnlock, normalizeEvent, parseSignature, sanitizeId, selectLanAddress, verifySignature } = require('../lib/core');
 
 const payload = { event: 'access.door.unlock', event_object_id: 'evt-1', data: {
   location: { id: 'door-id', name: 'Front Door' }, actor: { id: 'user-1', name: 'Haymo' },
@@ -31,6 +31,13 @@ test('deduplicates with a bounded cache', () => {
   const d = new EventDeduplicator(2); d.add('a'); d.add('b'); assert.equal(d.has('a'), true); d.add('c'); assert.equal(d.has('a'), false);
 });
 test('creates stable state-safe IDs', () => assert.equal(sanitizeId('Door ID: 12'), 'door_id_12'));
+test('formats authentication types for logs', () => {
+  assert.equal(formatAuthenticationType('NFC'), 'NFC card');
+  assert.equal(formatAuthenticationType('PIN_CODE'), 'PIN');
+  assert.equal(formatAuthenticationType('TOUCH_PASS'), 'Touch Pass');
+  assert.equal(formatAuthenticationType('future_method'), 'Future Method');
+  assert.equal(formatAuthenticationType(''), 'Unknown');
+});
 test('selects a private non-internal LAN address', () => assert.equal(selectLanAddress({
   lo0: [{ family: 'IPv4', address: '127.0.0.1', internal: true }],
   vpn: [{ family: 'IPv4', address: '100.64.0.2', internal: false }],

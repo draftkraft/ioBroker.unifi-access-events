@@ -5,7 +5,7 @@ const dgram = require('dgram');
 const dns = require('dns').promises;
 const os = require('os');
 const utils = require('@iobroker/adapter-core');
-const { AccessApi, EVENT_NAME, EventDeduplicator, isGrantedUnlock, normalizeEvent, sanitizeId, selectLanAddress, verifySignature } = require('./lib/core');
+const { AccessApi, EVENT_NAME, EventDeduplicator, formatAuthenticationType, isGrantedUnlock, normalizeEvent, sanitizeId, selectLanAddress, verifySignature } = require('./lib/core');
 
 class UnifiAccessEvents extends utils.Adapter {
   constructor(options = {}) {
@@ -166,6 +166,11 @@ class UnifiAccessEvents extends utils.Adapter {
       'events.lastDoorName': event.doorName, 'events.lastEventId': event.eventId, 'events.actorId': event.actorId,
       'events.actorName': event.actorName, 'events.authenticationType': event.authenticationType, 'events.result': event.result };
     for (const [id, value] of Object.entries(global)) await this.setStateAsync(id, value, true);
+    const authType = formatAuthenticationType(event.authenticationType);
+    const rawAuthType = event.authenticationType || 'unknown';
+    const userName = event.actorName || 'Unknown user';
+    const userId = event.actorId || 'unknown';
+    this.log.info(`Successful unlock: door "${event.doorName}" (${event.doorId}), user "${userName}" (${userId}), authentication ${authType} (${rawAuthType})`);
     await this.pulse(`${root}.trigger`); await this.pulse('events.trigger');
   }
 
