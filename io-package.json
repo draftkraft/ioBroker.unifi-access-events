@@ -13,6 +13,7 @@
     "license": "MIT",
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "type": "general",
     "enabled": true,
     "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.js-controller/master/admin/img/no-image.png",
     "readme": "https://github.com/draftkraft/ioBroker.unifi-access-events/blob/main/README.md",
