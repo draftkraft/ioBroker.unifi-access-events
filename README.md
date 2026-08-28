@@ -2,6 +2,8 @@
 
 Receives signed `access.door.unlock` webhooks from the [official local UniFi Access API](https://assets.identity.ui.com/unifi-access/api_reference.pdf) and creates per-door and global ioBroker event states.
 
+The adapter's primary purpose is to trigger ioBroker workflows and automations after a door has been unlocked successfully. Automations can subscribe to the global `events.trigger` state for every door or to a specific `doors.<location-id>.trigger` state, then perform actions such as switching on lights, disarming an alarm, sending notifications, or recording the event elsewhere. Denied access attempts do not fire these triggers.
+
 ## Requirements
 
 - Node.js 18 or newer
